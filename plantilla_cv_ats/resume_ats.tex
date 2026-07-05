@@ -1,0 +1,154 @@
+% ATS-safe template: single column, no photo, no logo, no tables.
+% Use this for jobs at US-based companies/processes (or whenever the ATS is
+% unknown and parseability matters more than aesthetics).
+% Same black-and-white style as plantilla_cv/, but without side-by-side
+% minipages (photo/logo) or tabular* for aligning title/date (uses \hfill
+% directly in the paragraph instead, which is ATS-safe).
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage[usenames,dvipsnames]{color}
+
+%------------------------------- Layout ---------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.7in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{%
+  \vspace{-4pt}\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+
+%------------------------ Custom commands -----------------------------
+% No tabular*: uses \hfill directly in the paragraph (safe for ATS parsers,
+% which read the content as a single left-to-right line of text).
+\newcommand{\resumeItem}[1]{%
+  \item\small{{#1 \vspace{-2pt}}}%
+}
+
+\newcommand{\resumeSubheading}[4]{%
+  \vspace{-1pt}\item
+  \textbf{#1} \hfill #2 \\
+  \textit{\small#3} \hfill \textit{\small #4} \\[1pt]%
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=2pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+\begin{document}
+
+%----------HEADING (single column, no photo or logo)----------%
+{\Large \textbf{Your Name}}\\[4pt]
+{\small
+  \faPhone\; +1 234 567 8900 \quad
+  \faEnvelope\; \href{mailto:you@example.com}{you@example.com} \quad
+  \faLinkedin\; \href{https://www.linkedin.com/in/your-handle}{your-handle} \quad
+  \faGithub\; \href{https://github.com/your-handle}{your-handle} \quad
+  \faGlobe\; \href{https://your-portfolio.example.com}{Portfolio}
+}
+
+\vspace{4pt}
+\small
+One to four lines summarizing who you are and what you're looking for, written for the specific role.
+\normalsize
+
+%-----------EDUCATION-----------%
+\section{Education}
+
+\textbf{Degree in Progress} \hfill Month Year - Present \\
+\textit{Your University}, City, Country
+\begin{itemize}[leftmargin=*, labelsep=0.2cm]
+    \item One line on specialization or focus area.
+\end{itemize}
+
+\vspace{2pt}
+
+\textbf{Completed Degree} \hfill Month Year - Month Year \\
+\textit{Your University}, City, Country
+\begin{itemize}[leftmargin=*, labelsep=0.2cm]
+    \item One line on relevant foundations.
+\end{itemize}
+
+%-----------EXPERIENCE-----------%
+\section{Experience}
+\resumeSubHeadingListStart
+
+    \resumeSubheading
+    {Job Title}{Month Year -- Present}
+    {Company Name $\cdot$ Employment Type}{Remote / City}
+    \resumeItemListStart
+      \resumeItem{Action verb + what you did + measurable result.}
+      \resumeItem{Second bullet following the same pattern.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+    {Previous Job Title}{Month Year -- Month Year}
+    {Company Name}{City, Country}
+    \resumeItemListStart
+        \resumeItem{Action verb + what you did + measurable result.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------%
+\section{Featured Projects}
+\begin{itemize}[leftmargin=0.1in, label={}]
+    \small{\item{
+        \textbf{Project Name} $|$ \href{https://github.com/your-handle/your-repo}{\faGithub \ GitHub}
+        \begin{itemize}
+            \item What you built, the key technology used, and a concrete result or metric.
+        \end{itemize}
+
+        \textbf{Second Project Name} $|$ \href{https://github.com/your-handle/your-other-repo}{\faGithub \ GitHub}
+        \begin{itemize}
+            \item Same pattern: what, how, and a measurable outcome.
+        \end{itemize}
+    }}
+\end{itemize}
+
+%-----------CERTIFICATIONS-----------%
+\section{Certifications}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Category A:} Certification 1, Certification 2 \\[2pt]
+    \textbf{Category B:} Certification 1, Certification 2
+  }}
+\end{itemize}
+
+%-----------SKILLS-----------%
+\section{Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Category A:} Skill, Skill, Skill \\[2pt]
+    \textbf{Languages:} Language, Language \\[2pt]
+    \textbf{Category C:} Tool, Tool \\[2pt]
+    \textbf{Languages spoken:} Native language (Native), Other language (Level)
+  }}
+\end{itemize}
+
+\end{document}

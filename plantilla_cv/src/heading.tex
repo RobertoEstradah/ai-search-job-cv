@@ -1,0 +1,31 @@
+%----------HEADING (photo + name + institution logo, symmetric layout)----------%
+\begin{minipage}[c]{0.13\textwidth}
+  \IfFileExists{src/your-photo.jpg}{\includegraphics[width=\linewidth]{src/your-photo.jpg}}{%
+    \fbox{\parbox[c][2.6cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\small photo}}%
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.70\textwidth}
+  \centering
+  {\Huge \textbf{Your Name}}\\[6pt]
+  {\small
+    \faPhone\; +1 234 567 8900 \quad
+    \faEnvelope\; \href{mailto:you@example.com}{you@example.com}\\[3pt]
+    \faLinkedin\; \href{https://www.linkedin.com/in/your-handle}{your-handle} \quad
+    \faGithub\; \href{https://github.com/your-handle}{your-handle} \quad
+    \faGlobe\; \href{https://your-portfolio.example.com}{Portfolio}
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.13\textwidth}
+  \raggedleft
+  \IfFileExists{your-institution-logo.jpg}{\includegraphics[width=\linewidth]{your-institution-logo.jpg}}{}
+\end{minipage}
+
+% --- About me (outside the table so it spans the full width) ---
+\small
+One to four lines summarizing who you are and what you're looking for, written
+for the specific role you're applying to. This is the section
+\texttt{redactor-latex} rewrites for every job posting; keep this placeholder
+short and specific rather than generic ("results-driven professional...").
+\normalsize
